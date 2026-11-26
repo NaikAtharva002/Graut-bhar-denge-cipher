@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #080808;
+  --color-surface: #0f100f;
+  --color-surface-elevated: #141614;
+  --color-acid: #b6ff00;
+  --color-alert: #ff3030;
+  --color-chalk: #f1f1f1;
+  --color-ash: #8a8f8a;
+
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Silkscreen", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #f1f1f1;
+    font-family: var(--font-mono);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #080808;
+    color: #f1f1f1;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+}
+
+/* CRT scanline overlay */
+.crt-scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.34) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Subtle film grain pattern using SVG data URI */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+/* Blinking block cursor */
+@keyframes blink-step {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: blink-step 1s steps(1, end) infinite;
+}
+
+/* Periodic horizontal slice glitch for hero display text */
+@keyframes glitch-slice-top {
+  0%, 88%, 100% {
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  89% {
+    transform: translate(-4px, -1px);
+    clip-path: inset(12% 0 64% 0);
+  }
+  91% {
+    transform: translate(5px, 1px);
+    clip-path: inset(48% 0 28% 0);
+  }
+  93% {
+    transform: translate(-2px, 0);
+    clip-path: inset(70% 0 8% 0);
+  }
+  95% {
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes glitch-slice-bottom {
+  0%, 84%, 100% {
+    transform: translate(0, 0);
+    clip-path: inset(100% 0 0 0);
+  }
+  85% {
+    transform: translate(4px, 1px);
+    clip-path: inset(58% 0 18% 0);
+  }
+  87% {
+    transform: translate(-5px, -1px);
+    clip-path: inset(20% 0 58% 0);
+  }
+  89% {
+    transform: translate(2px, 0);
+    clip-path: inset(82% 0 2% 0);
+  }
+  91% {
+    transform: translate(0, 0);
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+.glitch-layer-acid {
+  animation: glitch-slice-top 5.2s infinite linear;
+}
+
+.glitch-layer-alert {
+  animation: glitch-slice-bottom 5.2s infinite linear;
+}
+
+/* Rolling CRT tracking bar */
+@keyframes crt-roll {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(600%);
+  }
+}
+
+.animate-crt-roll {
+  animation: crt-roll 7s linear infinite;
+}
+
+/* Periodic frame distortion */
+@keyframes signal-jitter {
+  0%, 91%, 100% {
+    transform: translate(0, 0) skewX(0deg);
+    filter: contrast(1.06) saturate(0.95);
+  }
+  92% {
+    transform: translate(-3px, 1px) skewX(-1.8deg);
+    filter: contrast(1.28) saturate(1.35) hue-rotate(-8deg);
+  }
+  93.5% {
+    transform: translate(4px, -1px) skewX(1.2deg);
+    filter: contrast(1.35) saturate(0.6);
+  }
+  95% {
+    transform: translate(-1px, 0) skewX(0deg);
+    filter: contrast(1.1) saturate(1.1);
+  }
+}
+
+.animate-signal-jitter {
+  animation: signal-jitter 6.5s infinite;
+}
+
+/* Custom thin hacker scrollbar */
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #0a0b0a;
+}
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #232a23;
+  border-radius: 3px;
+}
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b6ff00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glitch-layer-acid,
+  .glitch-layer-alert,
+  .animate-crt-roll,
+  .animate-signal-jitter {
+    animation: none !important;
+  }
+}
