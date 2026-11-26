@@ -22,8 +22,8 @@ export function SignalTopBar({
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-[#F1F1F1]/10 bg-[#080808]/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
+        <div className="flex items-center gap-2 min-w-0">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF3030] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF3030]" />
@@ -36,13 +36,13 @@ export function SignalTopBar({
 
         <nav
           aria-label="Signal controls"
-          className="flex items-center gap-1.5 sm:gap-2"
+          className="flex shrink-0 items-center gap-1 sm:gap-2"
         >
           <button
             type="button"
             onClick={handleToggleAudio}
             aria-pressed={soundOn}
-            className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 text-[11px] font-medium tracking-wider transition active:scale-[0.97] cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 border px-2 py-1.5 text-[11px] font-medium tracking-wider transition active:scale-[0.97] sm:px-2.5 cursor-pointer ${
               soundOn
                 ? 'border-[#B6FF00]/70 bg-[#B6FF00]/10 text-[#B6FF00]'
                 : 'border-[#F1F1F1]/15 bg-[#0F100F] text-[#8A8F8A] hover:border-[#F1F1F1]/35 hover:text-[#F1F1F1]'
@@ -53,7 +53,7 @@ export function SignalTopBar({
             ) : (
               <VolumeX className="h-3.5 w-3.5" />
             )}
-            <span className="hidden xs:inline sm:inline">
+            <span className="hidden sm:inline">
               {soundOn ? 'SFX: ON' : 'SFX: OFF'}
             </span>
           </button>
@@ -64,7 +64,7 @@ export function SignalTopBar({
               synthAudio.playKeyTick();
               onJumpToTerminal();
             }}
-            className="inline-flex items-center gap-1.5 border border-[#F1F1F1]/15 bg-[#0F100F] px-2.5 py-1.5 text-[11px] font-medium tracking-wider text-[#F1F1F1] transition hover:border-[#B6FF00]/60 hover:text-[#B6FF00] active:scale-[0.97] cursor-pointer"
+            className="inline-flex items-center gap-1 border border-[#F1F1F1]/15 bg-[#0F100F] px-2 py-1.5 text-[11px] font-medium tracking-wider text-[#F1F1F1] transition hover:border-[#B6FF00]/60 hover:text-[#B6FF00] active:scale-[0.97] sm:gap-1.5 sm:px-2.5 cursor-pointer"
           >
             <Terminal className="h-3.5 w-3.5 text-[#B6FF00]" />
             <span>CLI</span>
@@ -77,7 +77,7 @@ export function SignalTopBar({
               onQuickShare();
             }}
             aria-label="Jump to share section"
-            className="inline-flex items-center gap-1.5 border border-[#F1F1F1]/15 bg-[#0F100F] px-2.5 py-1.5 text-[11px] font-medium tracking-wider text-[#F1F1F1] transition hover:border-[#B6FF00]/60 hover:text-[#B6FF00] active:scale-[0.97] cursor-pointer"
+            className="inline-flex items-center gap-1.5 border border-[#F1F1F1]/15 bg-[#0F100F] px-2 py-1.5 text-[11px] font-medium tracking-wider text-[#F1F1F1] transition hover:border-[#B6FF00]/60 hover:text-[#B6FF00] active:scale-[0.97] sm:px-2.5 cursor-pointer"
           >
             <Share2 className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">LEAK LINK</span>
@@ -88,9 +88,10 @@ export function SignalTopBar({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => synthAudio.playDecryptSuccess()}
-            className="inline-flex items-center gap-1.5 border border-[#B6FF00] bg-[#B6FF00] px-2.5 py-1.5 text-[11px] font-bold tracking-wider text-[#080808] transition hover:bg-[#080808] hover:text-[#B6FF00] active:scale-[0.97]"
+            className="inline-flex items-center gap-1 border border-[#B6FF00] bg-[#B6FF00] px-2.5 py-1.5 text-[11px] font-extrabold tracking-wider text-[#080808] shadow-[0_0_16px_rgba(182,255,0,0.3)] transition hover:bg-[#080808] hover:text-[#B6FF00] active:scale-[0.97] sm:gap-1.5 sm:px-3"
           >
-            <span>ENTER</span>
+            <span className="sm:hidden">REGISTER</span>
+            <span className="hidden sm:inline">GOOGLE FORM</span>
             <ExternalLink className="h-3 w-3" />
           </a>
         </nav>

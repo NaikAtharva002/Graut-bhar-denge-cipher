@@ -89,31 +89,31 @@ export function HeroSection({ onInvestigate }: HeroSectionProps) {
             transition={{ delay: 0.32, duration: 0.35 }}
             className="mt-7 flex flex-wrap items-center gap-3"
           >
+            <a
+              href={GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => synthAudio.playDecryptSuccess()}
+              className="group relative inline-flex w-full items-center justify-center gap-2.5 border-2 border-[#B6FF00] bg-[#B6FF00] px-6 py-4 text-xs font-extrabold tracking-[0.16em] text-[#080808] shadow-[0_0_32px_rgba(182,255,0,0.42)] transition hover:bg-[#080808] hover:text-[#B6FF00] active:scale-[0.97] sm:w-auto sm:text-sm"
+            >
+              <span>REGISTER NOW // GOOGLE FORM</span>
+              <ExternalLink className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+
             <button
               type="button"
               onClick={() => {
                 synthAudio.playGlitchBlip();
                 onInvestigate();
               }}
-              className="group relative inline-flex items-center gap-2.5 border border-[#B6FF00] bg-[#B6FF00] px-5 py-3.5 text-xs font-bold tracking-[0.16em] text-[#080808] shadow-[0_0_24px_rgba(182,255,0,0.28)] transition hover:bg-[#080808] hover:text-[#B6FF00] active:scale-[0.97] sm:px-6 sm:text-sm cursor-pointer"
+              className="group inline-flex w-full items-center justify-center gap-2 border border-[#F1F1F1]/35 bg-[#0F100F] px-5 py-4 text-xs font-bold tracking-[0.16em] text-[#F1F1F1] transition hover:border-[#B6FF00] hover:text-[#B6FF00] active:scale-[0.97] sm:w-auto sm:text-sm cursor-pointer"
             >
               <span>[ INVESTIGATE THE SIGNAL ]</span>
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </button>
 
-            <a
-              href={GOOGLE_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => synthAudio.playDecryptSuccess()}
-              className="inline-flex items-center gap-2 border border-[#B6FF00]/60 bg-[#0F100F] px-5 py-3.5 text-xs font-bold tracking-[0.16em] text-[#B6FF00] transition hover:border-[#B6FF00] hover:bg-[#B6FF00]/12 active:scale-[0.97] sm:text-sm"
-            >
-              <span>[ ENTER CIPHER X ]</span>
-              <ExternalLink className="h-4 w-4" />
-            </a>
-
-            <span className="w-full text-[11px] uppercase tracking-[0.16em] text-[#8A8F8A] sm:w-auto">
-              PKT_CHK: <span className="text-[#F1F1F1]">0x7F_LEAK</span>
+            <span className="w-full text-[11px] uppercase tracking-[0.16em] text-[#8A8F8A]">
+              PKT_CHK: <span className="text-[#F1F1F1]">0x7F_LEAK</span> // DIRECT FORM ACCESS
             </span>
           </motion.div>
         </motion.div>

@@ -168,9 +168,9 @@ export function FinalTeaserSection() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => synthAudio.playDecryptSuccess()}
-              className="inline-flex items-center gap-2 border border-[#B6FF00] bg-[#B6FF00] px-7 py-3.5 text-xs font-extrabold tracking-[0.18em] text-[#080808] shadow-[0_0_28px_rgba(182,255,0,0.3)] transition hover:bg-[#080808] hover:text-[#B6FF00] active:scale-[0.97] sm:text-sm"
+              className="inline-flex items-center gap-2 border-2 border-[#B6FF00] bg-[#B6FF00] px-7 py-3.5 text-xs font-extrabold tracking-[0.18em] text-[#080808] shadow-[0_0_28px_rgba(182,255,0,0.38)] transition hover:bg-[#080808] hover:text-[#B6FF00] active:scale-[0.97] sm:text-sm"
             >
-              <span>[ ENTER CIPHER X // FORM ]</span>
+              <span>REGISTER NOW // GOOGLE FORM</span>
               <ExternalLink className="h-4 w-4" />
             </a>
 
